@@ -21,6 +21,7 @@ class Doctor(Base):
     email = Column(String, nullable=False, default="")
     available_from = Column(Time, nullable=False)
     available_to = Column(Time, nullable=False)
+    fee = Column(Float, default=0) 
 
     requests = relationship(
         "AppointmentRequest", back_populates="doctor", cascade="all, delete-orphan"

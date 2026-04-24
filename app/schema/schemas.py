@@ -17,6 +17,7 @@ class DoctorOut(BaseModel):
     email: str
     available_from: time
     available_to: time
+    fee: Optional[float] = None
 
     model_config = ConfigDict(from_attributes=True)
 

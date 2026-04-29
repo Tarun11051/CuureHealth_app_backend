@@ -4,8 +4,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from ..db.database import get_db
-from ..models.models import AppointmentRequest, Doctor
-from ..schema.schemas import AvailableSlotsResponse, DoctorOut, DoctorsResponse
+from ..models.doctor import Doctor
+from ..models.AppointmentRequest import AppointmentRequest
+from ..schemas.doctor import DoctorOut, DoctorsResponse
+from ..schemas.Appointment import AvailableSlotsResponse
 
 router = APIRouter(prefix="/api", tags=["doctors"])
 

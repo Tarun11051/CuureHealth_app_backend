@@ -4,8 +4,9 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from ..db.database import get_db
-from ..models.models import AppointmentRequest, Doctor
-from ..schema.schemas import AppointmentRequestCreate, AppointmentRequestOut
+from ..models.doctor import Doctor
+from ..models.AppointmentRequest import AppointmentRequest
+from ..schemas.Appointment import AppointmentRequestCreate, AppointmentRequestOut
 from ..services.mailer import send_booking_confirmation_emails
 
 router = APIRouter(prefix="/api", tags=["bookings"])

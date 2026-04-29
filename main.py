@@ -1,12 +1,13 @@
 from dotenv import load_dotenv
 load_dotenv()
+from app.db.database import Base, engine
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import inspect, text
 
-from app.db.database import Base, engine
-from app.routers import doctors, bookings
+from app.controllers.availability_controller import router as doctors_router
+from app.controllers.bookings_controller import router as bookings_router
 
 
 def _ensure_required_columns():
@@ -75,9 +76,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(doctors.router)
-app.include_router(bookings.router)
-
+app.include_router(doctors_router)
+app.include_router(bookings_router)
 
 @app.get("/")
 def root():
